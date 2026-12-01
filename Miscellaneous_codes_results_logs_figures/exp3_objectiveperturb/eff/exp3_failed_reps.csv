@@ -1,0 +1,7 @@
+"n","epsilon","rep","status","lower","upper"
+100,0.1,302,"no_accept",NA,NA
+100,0.1,934,"no_accept",NA,NA
+100,1,302,"no_accept",NA,NA
+200,0.1,689,"no_accept",NA,NA
+200,0.3,689,"no_accept",NA,NA
+1000,0.1,347,"no_accept",NA,NA

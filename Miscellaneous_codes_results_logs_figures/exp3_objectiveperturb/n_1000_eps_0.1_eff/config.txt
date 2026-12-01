@@ -1,0 +1,14 @@
+objperturb -- Efficient Operator II
+
+n            : 1000
+epsilon      : 0.1
+reps         : 1000
+R            : 200
+R_aux        : 100
+alpha        : 0.1000
+lambda_n     : 0.1447648273
+DIR_GRID     : 0.0380479733
+CI_TOL       : 0.0100000000
+seed rule    : rep + 1000
+workers      : 125
+generated    : 2026-08-27 03:27:17

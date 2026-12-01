@@ -1,0 +1,4 @@
+"clamp_type","mu_star","epsilon","method","cov_joint","cov_joint_se","cov_mu","cov_mu_se","cov_sigma","cov_sigma_se","width_mu","width_mu_se","width_sigma","width_sigma_se","area","area_se"
+"soft",3,1,"Mahalanobis (Repro)",0.96,0.019695,1,0,1,0,1.412113,0.043533,1.681488,0.037029,0.970263,0.045504
+"soft",3,1,"Efficient (mu-interest)",0.96,0.019695,0.98,0.014071,1,0,1.153735,0.03468,2.321665,0.035743,1.776323,0.079486
+"soft",3,1,"PB-ADI",0.87,0.0338,0.88,0.03266,0.97,0.017145,1.009571,0.034923,1.247429,0.030919,1.348566,0.079324

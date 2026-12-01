@@ -1,0 +1,2 @@
+"rep","covered_conservative","covered_resolved","truth_unresolved","area_upper","area_lower","n_accepted","n_unresolved","n_fine_points","n_evaluated","frac_evaluated","n_probe","n_probe_hit","global_boundary_hit","local_boundary_hit","beta1_lo","beta1_hi","beta0_lo","beta0_hi"
+117,1,1,0,1.4994,1.4994,1666,0,6460,2747,0.425232198142415,471,3,0,0,0,2.52,-1,1.26

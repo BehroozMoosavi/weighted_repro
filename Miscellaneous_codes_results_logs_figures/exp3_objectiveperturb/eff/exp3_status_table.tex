@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Experiment~3: resolution status and coverage of the Penalized Wald intervals for \(\beta_1\), with \(1000\) attempted replications per cell. A replication is resolved when the interval search reached a decision at every candidate it needed; it is unresolved when the search stopped without such a decision, and empty when no value of \(\beta_1\) was accepted. Coverage among resolved replications is the value plotted in Figure~\ref{fig:exp3-comparison}. The lower and upper coverage over all \(1000\) replications count every unresolved or empty replication as a miss and as a cover, respectively. The finite-\(R\) bound for the exact rank rule is \(0.90050\).}
+\label{tab:app-exp3-status}
+\begin{tabular}{@{}rr rrr ccc@{}}
+\toprule
+& & \multicolumn{3}{c}{Replications} & \multicolumn{3}{c}{Coverage} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\(n\) & \(\epsilon\) & resolved & unresolved & empty & resolved & all, lower & all, upper \\
+\midrule
+100 & 0.1 & 998 & 0 & 2 & 0.999 & 0.997 & 0.999 \\
+100 & 0.3 & 1000 & 0 & 0 & 1.000 & 1.000 & 1.000 \\
+100 & 1 & 999 & 0 & 1 & 1.000 & 0.999 & 1.000 \\
+100 & 3 & 1000 & 0 & 0 & 0.993 & 0.993 & 0.993 \\
+200 & 0.1 & 999 & 0 & 1 & 0.999 & 0.998 & 0.999 \\
+200 & 0.3 & 999 & 0 & 1 & 0.999 & 0.998 & 0.999 \\
+200 & 1 & 1000 & 0 & 0 & 0.997 & 0.997 & 0.997 \\
+200 & 3 & 1000 & 0 & 0 & 0.978 & 0.978 & 0.978 \\
+500 & 0.1 & 1000 & 0 & 0 & 1.000 & 1.000 & 1.000 \\
+500 & 0.3 & 1000 & 0 & 0 & 0.998 & 0.998 & 0.998 \\
+500 & 1 & 1000 & 0 & 0 & 0.983 & 0.983 & 0.983 \\
+500 & 3 & 1000 & 0 & 0 & 0.945 & 0.945 & 0.945 \\
+1000 & 0.1 & 999 & 0 & 1 & 0.999 & 0.998 & 0.999 \\
+1000 & 0.3 & 1000 & 0 & 0 & 0.980 & 0.980 & 0.980 \\
+1000 & 1 & 1000 & 0 & 0 & 0.946 & 0.946 & 0.946 \\
+1000 & 3 & 1000 & 0 & 0 & 0.937 & 0.937 & 0.937 \\
+\bottomrule
+\end{tabular}
+\end{table}

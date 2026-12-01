@@ -1,0 +1,2 @@
+"n","epsilon","reps_requested","reps_produced","R","R_aux","alpha","rank_cutoff","finite_R_reference","covered","coverage","coverage_lo","coverage_hi","p_under","width_all","n_width_all","width_real","n_width_real","n_no_accepted_point","n_full_range","mean_seconds","DIR_GRID","CI_TOL","robust_grad_tol","slurm_cpus","workers"
+200,3,1000,1000,200,100,0.1,21,0.900497512437811,976,0.976,0.964499361468641,0.984563616766492,1,1.85563718598479,1000,1.85563718598479,1000,0,0,119.915202,0.0434441211003002,0.01,1e-06,128,125

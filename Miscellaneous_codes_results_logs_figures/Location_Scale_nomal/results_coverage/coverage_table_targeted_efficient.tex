@@ -1,0 +1,47 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.45in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{adjustbox}
+\usepackage{caption}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{table}[!ht]
+\centering
+
+\caption{Targeted efficient inference in the location--scale normal experiment.}
+
+\begin{adjustbox}{max width=\textwidth}
+
+\begin{tabular}{rrlcccc}
+
+\toprule
+
+$n$ & $\epsilon$ & Target & Mahalanobis Width & Efficient Width & Reduction & Efficient Coverage \\
+
+\midrule
+100 & 1 & $\mu$ & 0.600 & 0.504 & 15.9\% & 0.966 (0.006) \\
+100 & 1 & $\sigma$ & 0.758 & 0.614 & 19.0\% & 0.964 (0.006) \\
+
+\bottomrule
+
+\end{tabular}
+
+\end{adjustbox}
+
+\vspace{0.15cm}
+
+\begin{minipage}{0.96\textwidth}
+\footnotesize
+Notes: Width reduction is relative to the corresponding Mahalanobis Repro marginal interval. 
+For target $\mu$, the reported Efficient coverage and width are those of Efficient ($\mu$-interest). 
+For target $\sigma$, they are those of Efficient ($\sigma$-interest).
+\end{minipage}
+
+\end{table}
+
+\end{document}

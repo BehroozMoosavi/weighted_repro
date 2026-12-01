@@ -1,0 +1,22 @@
+objperturb -- corrected Efficient Operator II
+
+n                 : 500
+epsilon           : 0.3
+reps              : 1000
+R                 : 200
+R_aux             : 100
+alpha             : 0.1000
+lambda_n          : 0.1609111925
+DIR_GRID          : 0.0401137374
+USE_DIRECTION_GRID: TRUE
+FD_STEP           : 0.0500000000
+CI_TOL            : 0.0001000000
+BOX_NM_MAXIT      : 100
+seed rule         : rep + 1000
+workers           : 125
+generated         : 2026-08-28 18:14:48
+
+IMPORTANT:
+No Mahalanobis fallback for failed Efficient direction.
+No artificial full-range CI for numerical failure.
+CI uses half-box intersection search.

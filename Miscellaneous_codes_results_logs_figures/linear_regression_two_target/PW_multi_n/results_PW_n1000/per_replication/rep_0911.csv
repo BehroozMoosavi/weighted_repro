@@ -1,0 +1,2 @@
+"rep","covered_matched_conservative","covered_matched_resolved","covered_refined_conservative","covered_refined_resolved","truth_matched_unresolved","truth_refined_unresolved","area_lower","area_upper","n_accepted","n_rejected","n_unresolved","n_cells","coarse_found","global_boundary_hit","fine_boundary_hit","cal_resid","cal_ok","mu_hat","tau_hat","x_cache_entries","secs_coarse","secs_fine","seconds"
+911,1,1,1,1,0,0,0.0134,0.0134,134,1091,0,1225,1,0,0,4.55283427418404e-07,1,0.47972701786423,1.02596168585398,4,340.73823595047,1405.73427248001,1746.99574589729

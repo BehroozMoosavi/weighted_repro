@@ -1,0 +1,4 @@
+"mu_star","epsilon","method","cov_joint","cov_joint_se","cov_mu","cov_mu_se","cov_sigma","cov_sigma_se","width_mu","width_mu_se","width_sigma","width_sigma_se","area","area_se"
+2,1,"Mahalanobis (Repro)",0.98,0.014071,0.99,0.01,1,0,0.691041,0.010743,0.852837,0.0138,0.355757,0.011138
+2,1,"Efficient (mu-interest)",0.96,0.019695,0.99,0.01,1,0,0.589854,0.009433,1.805766,0.02788,0.671995,0.021719
+2,1,"PB-ADI",0.93,0.025643,0.97,0.017145,0.96,0.019695,0.478317,0.008318,0.596854,0.010821,0.293013,0.0102

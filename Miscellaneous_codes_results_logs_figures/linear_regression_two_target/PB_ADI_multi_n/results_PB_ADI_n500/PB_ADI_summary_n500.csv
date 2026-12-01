@@ -1,0 +1,2 @@
+"Method","N_Obs","Reps_Requested","Reps_Coverage","Reps_Area","R_ADI","B_ParamBoot","Alpha","Joint_Coverage","SE_Coverage","Mean_Area","SE_Area","Mean_Beta1_Hat","Mean_Beta0_Hat","Mean_N_Boot_OK","ADI_Failure_Rate","PB_Failure_Rate","Elapsed_Seconds"
+"PB-ADI",500,1000,1000,1000,50,200,0.05,0.934,0.00785529793869753,0.0404434382430136,0.000220059593327847,0.999994889985845,-0.49929397633733,200,0,0,1259.50920462608

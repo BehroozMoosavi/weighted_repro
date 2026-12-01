@@ -1,0 +1,6 @@
+Selected lambda_n = 0.1
+Coverage floor = 0.9364916322
+Rule: minimize normalized average CI width subject to both empirical
+coverage estimates being at least the MC-adjusted coverage floor.
+If none satisfy this, maximize the smaller of the two coverages and
+break ties by normalized average width.

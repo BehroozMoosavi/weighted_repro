@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.35in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{adjustbox}
+\usepackage{caption}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{table}[!ht]
+\centering
+
+\caption{Coverage results for the location--scale normal experiment. Coverage Monte Carlo standard errors are reported in parentheses.}
+
+\begin{adjustbox}{max width=\textwidth}
+
+\begin{tabular}{rrlcccccc}
+
+\toprule
+
+$n$ & $\epsilon$ & Method & Cov. $\mu$ & Cov. $\sigma$ & Joint Cov. & Width $\mu$ & Width $\sigma$ & Area \\
+
+\midrule
+100 & 1 & Efficient ($\mu$-interest) & 0.966 (0.006) & 1.000 (0.000) & 0.956 (0.006) & 0.504 & 1.730 & 0.657 \\
+100 & 1 & Efficient ($\sigma$-interest) & 1.000 (0.000) & 0.964 (0.006) & 0.956 (0.006) & 1.076 & 0.614 & 0.503 \\
+100 & 1 & Mahalanobis & 0.991 (0.003) & 0.985 (0.004) & 0.963 (0.006) & 0.600 & 0.758 & 0.341 \\
+100 & 1 & PB-ADI & 0.959 (0.006) & 0.960 (0.006) & 0.967 (0.006) & 0.463 & 0.576 & 0.338 \\
+
+\bottomrule
+
+\end{tabular}
+
+\end{adjustbox}
+
+\vspace{0.15cm}
+
+\begin{minipage}{0.98\textwidth}
+\footnotesize
+Notes: The nominal marginal coverage level is 0.95. 
+Efficient ($\mu$-interest) targets $\mu$ while treating $\sigma$ as nuisance. 
+Efficient ($\sigma$-interest) targets $\sigma$ while treating $\mu$ as nuisance.
+\end{minipage}
+
+\end{table}
+
+\end{document}
