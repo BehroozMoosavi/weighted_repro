@@ -86,3 +86,5 @@ The LaTeX fragments in `results/` carry the captions of the submitted manuscript
 ## License and citation
 
 The code is released under the GPL-3.0 license (see `LICENSE`). If you use it, please cite the paper; `CITATION.cff` gives the citation metadata.
+
+Exploratory and intermediate code, run logs, raw results and draft figures are archived on the [`scratch-archive`](https://github.com/BehroozMoosavi/weighted_repro/tree/scratch-archive) branch. They are not needed to reproduce the paper.
