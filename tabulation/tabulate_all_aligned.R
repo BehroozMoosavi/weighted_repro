@@ -271,6 +271,14 @@ grey_cov <- function(v, nominal = 1 - ALPHA_12)
 
 ## percent black -> a grey colour
 pct_to_col <- function(g) ifelse(is.na(g), "white", grey(1 - g / 100))
+
+## row labels with a common number of decimals: 0.0, 0.2, ..., 1.0
+fmt_rows <- function(r) {
+  x <- suppressWarnings(as.numeric(r))
+  if (anyNA(x)) return(r)
+  d <- max(1L, nchar(sub("^[^.]*\\.?", "", r)))
+  formatC(x, format = "f", digits = d)
+}
 ## ---------------------------------------------------------------------------
 ## LaTeX writers
 ## ---------------------------------------------------------------------------
@@ -948,16 +956,16 @@ heat_panel <- function(m, greyfn, main = "", xlab = NULL, ylab = NULL,
   }
   
   axis(1, at = seq_len(nc) - 0.5, labels = colnames(m),
-       tick = FALSE, line = -0.65, cex.axis = cex_ax)
-  axis(2, at = rev(seq_len(nr)) - 0.5, labels = rownames(m),
-       tick = FALSE, line = -0.55, las = 1, cex.axis = cex_ax)
+       tick = FALSE, line = -0.45, cex.axis = cex_ax)
+  axis(2, at = rev(seq_len(nr)) - 0.5, labels = fmt_rows(rownames(m)),
+       tick = FALSE, line = 0, las = 1, cex.axis = cex_ax)
   box(col = "grey70", lwd = 0.5)
   
   ## (M1) the x title sits directly under the tick labels, not 25pt below;
   ## (M4) the y title clears the row labels without touching the edge
   if (!identical(main, "")) mtext(main, side = 3, line = 0.35, cex = 0.84)
   if (!is.null(xlab))       mtext(xlab, side = 1, line = 1.75, cex = 0.82)
-  if (!is.null(ylab))       mtext(ylab, side = 2, line = 2.55, cex = 0.82)
+  if (!is.null(ylab))       mtext(ylab, side = 2, line = 1.9, cex = 0.82)
   invisible(NULL)
 }
 
@@ -978,15 +986,15 @@ colour_key <- function(greyfn, ticks, label, nseg = 160, pad = 0.03,
   plot(NA, xlim = c(0, 1), ylim = c(0, 1), axes = FALSE,
        xlab = "", ylab = "", xaxs = "i", yaxs = "i")
   for (k in seq_len(nseg)) {
-    v0 <- (k - 1) / nseg; v1 <- k / nseg
+    v0 <- (k - 1) / nseg; v1 <- min(1, (k + 0.5) / nseg)
     rect(at_x(v0), 0.45, at_x(v1), 0.95,
-         col = pct_to_col(greyfn((v0 + v1) / 2)), border = NA)
+         col = pct_to_col(greyfn((k - 0.5) / nseg)), border = NA)
   }
   rect(at_x(0), 0.45, at_x(1), 0.95, border = "grey60", lwd = 0.5)
   axis(1, at = at_x(ticks),
        labels = formatC(ticks, format = "f", digits = 2),
        pos = 0.45, cex.axis = 0.72, lwd = 0, lwd.ticks = 0.6)
-  mtext(label, side = 1, line = 1.05, cex = 0.80)
+  mtext(label, side = 1, line = 0.6, cex = 0.80)
   invisible(NULL)
 }
 
