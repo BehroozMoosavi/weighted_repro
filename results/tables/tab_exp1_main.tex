@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\caption{Experiment 1. Empirical coverage and average width of the nominal $95\%$ intervals, and average area of the joint region, over $NA$ replications at $n=NA$. Monte Carlo standard errors in parentheses. Joint coverage is obtained by evaluating the acceptance rule at the true parameter, so it involves no nuisance optimisation and is a direct check on the implemented statistic; its reference value is the finite-$R$ bound $0.95025$, with a Monte Carlo standard error of $0.0069$.}
+\label{tab:exp1-main}
+\small
+\begin{tabular}{llccccc}
+\toprule
+& & \multicolumn{2}{c}{Marginal} & & & \\
+Method &  & $\mu$ & $\sigma$ & Joint & Area & Reduction \\
+\cmidrule(lr){3-4}
+\midrule
+\multirow{2}{*}{Penalized Wald ($\mu$)} & Coverage & 0.966\,(0.006) & 1.000\,(0.000) & 0.956\,(0.006) &  &  \\
+ & Width & 0.504\,(0.003) & 1.730\,(0.009) &  & 0.657\,(0.007) &  \\[2pt]
+\multirow{2}{*}{Penalized Wald ($\mu$)} & Coverage & 1.000\,(0.000) & 0.964\,(0.006) & 0.956\,(0.006) &  &  \\
+ & Width & 1.076\,(0.005) & 0.614\,(0.003) &  & 0.503\,(0.005) &  \\[2pt]
+\multirow{2}{*}{Mahalanobis} & Coverage & 0.991\,(0.003) & 0.985\,(0.004) & 0.963\,(0.006) &  &  \\
+ & Width & 0.600\,(0.003) & 0.758\,(0.004) &  & 0.341\,(0.004) &  \\[2pt]
+\multirow{2}{*}{\textsc{pb-adi}} & Coverage & 0.959\,(0.006) & 0.960\,(0.006) & 0.967\,(0.006) &  &  \\
+ & Width & 0.463\,(0.003) & 0.576\,(0.003) &  & 0.338\,(0.004) &  \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{.94\linewidth}\footnotesize
+Notes: the two Penalized Wald rows are separate runs, each orthogonalised against the other coordinate, so the off-target column records the price of that orthogonalisation and the pair does not carry simultaneous coverage. Area is reported for completeness but is not the relevant criterion for a targeted statistic. The last column gives the width of the targeted interval relative to the Mahalanobis interval for the same parameter. Numerical failures were zero for every method.
+\end{minipage}
+\end{table}

@@ -132,6 +132,40 @@ dir_list <- function(CODES) list(
 ##  set options(repro.root=) or REPRO_ROOT, to override the search.
 ## ---------------------------------------------------------------------------
 
+## ---------------------------------------------------------------------------
+## Repository layout (added for the public repository)
+##
+##  In the repository the archived results are kept in one flat folder,
+##  results/data, and the three figures drawn by the simulation scripts in
+##  results/sim_figures.  This definition replaces the project-folder layout
+##  of dir_list() above.
+## ---------------------------------------------------------------------------
+
+dir_list <- function(CODES) {
+  root <- dirname(CODES)
+  data <- file.path(root, "results", "data")
+  list(exp1 = data, exp1_cov = data, exp1_apply = data,
+       exp2 = data, exp2_eff = data, exp2_sigma = data,
+       exp3 = data, exp3_res = data,
+       sens = data, pbadi = data,
+       figs = file.path(root, "results", "sim_figures"))
+}
+
+## method labels as printed in Table 1
+relabel_method <- function(x) {
+  x <- unquote(x)
+  out <- x
+  is_pw <- grepl("wald|effic", x, ignore.case = TRUE)
+  is_sg <- grepl("sigma", x, ignore.case = TRUE)
+  out[grepl("mahal", x, ignore.case = TRUE)] <- "Mahalanobis"
+  out[is_pw & is_sg] <- "Penalized Wald ($\\sigma$)"
+  out[is_pw & (is_sg == FALSE)] <- "Penalized Wald ($\\mu$)"
+  out[(is_pw == FALSE) & grepl("adi|boot", x, ignore.case = TRUE)] <- "\\textsc{pb-adi}"
+  out
+}
+
+tex_escape <- function(x) gsub("_", " ", x, fixed = TRUE)
+
 DIR_TAB <- "results/tables"
 DIR_FIG <- "results/figures"
 
@@ -771,7 +805,8 @@ read_delta <- function() {
 read_sigma <- function() {
   
   g <- function(nm) {
-    f <- file.path(DIR$exp2_sigma, nm)
+    f <- find_one(DIR$exp2_sigma, paste0(gsub(".", "\\.", nm, fixed = TRUE), "$"))
+    if (is.na(f)) return(NULL)
     if (file.exists(f)) read_results(f) else NULL
   }
   out <- list(summary  = g("Table_Exp2_sigma_summary.csv"),
@@ -793,7 +828,7 @@ read_sigma <- function() {
 ## master_grid_summary.csv is long: one row per (mu_star, epsilon, method)
 read_boundary_grid <- function() {
   
-  f <- file.path(DIR$pbadi, "results_grid_study_v1", "master_grid_summary.csv")
+  f <- file.path(DIR$pbadi, "master_grid_summary.csv")
   if (!have(f, "boundary grid")) return(NULL)
   B <- read_results(f)
   need_cols(B, c("mu_star", "epsilon", "method"), basename(f))
@@ -825,7 +860,7 @@ read_boundary_grid <- function() {
 
 read_boundary_soft <- function() {
   
-  f <- file.path(DIR$pbadi, "results_softclamp_study_v2",
+  f <- file.path(DIR$pbadi,
                  "master_softclamp_summary.csv")
   if (!have(f, "soft-clamp study")) return(NULL)
   S <- read_results(f)
@@ -1167,7 +1202,7 @@ fig_exp3_width_plot <- function(W_pw, W_rp, W_adi, eps, ns) {
 
 fig_lambda_plot <- function(LAMBDA) {
   
-  path <- file.path(DIR_FIG, "fig_sens_lambda.pdf")
+  path <- file.path(DIR_FIG, "fig_lambda_sensitivity.pdf")
   pdf(path, width = 6.1, height = 3.5)
   on.exit({ while (dev.cur() > 1L) dev.off(); message("  [pdf]   ", path) },
           add = TRUE)
@@ -1206,7 +1241,7 @@ fig_lambda_plot <- function(LAMBDA) {
 
 fig_boundary_soft_plot <- function(S2) {
   
-  path <- file.path(DIR_FIG, "fig_pbadi_soft.pdf")
+  path <- file.path(DIR_FIG, "fig_boundary_soft.pdf")
   pdf(path, width = 6.4, height = 4.0)
   on.exit({ while (dev.cur() > 1L) dev.off(); message("  [pdf]   ", path) },
           add = TRUE)
@@ -1313,7 +1348,7 @@ fig_sigma_extra <- function() {
   
   tab_need_init()
   
-  copy_figure(DIR$exp2_sigma, "^Figure_Exp2_sigma_performance\\.pdf$",
+  copy_figure(DIR$figs, "^Figure_Exp2_sigma_performance\\.pdf$",
               "Figure_Exp2_sigma_performance.pdf",
               paste0("Experiment 2, $\\sigma$ target. Empirical coverage with an ",
                      "exact Clopper--Pearson Monte Carlo interval against the nominal level ",
@@ -1321,7 +1356,7 @@ fig_sigma_extra <- function() {
                      "over replications yielding a finite interval."),
               "fig:exp2-sigma-performance", width = 0.92)
   
-  copy_figure(DIR$exp2_sigma, "^Figure_Exp2_sigma_empirical_geometry\\.pdf$",
+  copy_figure(DIR$figs, "^Figure_Exp2_sigma_empirical_geometry\\.pdf$",
               "Figure_Exp2_sigma_empirical_geometry.pdf",
               paste0("Experiment 2, $\\sigma$ target. Monte Carlo mean level sets in ",
                      "the $(\\beta_1,\\beta_0)$ nuisance section, with the remaining ",
@@ -1329,7 +1364,7 @@ fig_sigma_extra <- function() {
                      "component, the Mahalanobis penalty, and the combined statistic."),
               "fig:exp2-sigma-geometry", width = 0.92)
   
-  copy_figure(DIR$exp2_sigma,
+  copy_figure(DIR$figs,
               "^Figure_Exp2_sigma_empirical_Repro_region\\.pdf$",
               "Figure_Exp2_sigma_empirical_Repro_region.pdf",
               paste0("Experiment 2, $\\sigma$ target. Empirical inclusion probability ",
@@ -1430,7 +1465,7 @@ fig_sweeps_clouds <- function(SW = read_sweeps()) {
 fig_exp2_sigma_geometry <- function() {
   
   tab_need_init()
-  copy_figure(DIR$exp2_sigma, "^Figure_Exp2_sigma_empirical_geometry\\.pdf$",
+  copy_figure(DIR$figs, "^Figure_Exp2_sigma_empirical_geometry\\.pdf$",
               "fig_exp2_sigma_geometry.pdf",
               paste0("Experiment 2, $\\sigma$ target. Monte Carlo mean level sets in ",
                      "the $(\\beta_1,\\beta_0)$ nuisance section, with the remaining ",
@@ -2039,7 +2074,7 @@ fig_lambda_sensitivity <- function(SW = read_sweeps()) {
   sel <- if ("selected" %in% names(L)) as.logical(unquote(L$selected)) else
     seq_len(nrow(L)) == which.min(L$width_mu / min(L$width_mu) +
                                     L$width_sigma / min(L$width_sigma))
-  write_figure_wrapper("fig_sens_lambda.pdf",
+  write_figure_wrapper("fig_lambda_sensitivity.pdf",
                        sprintf(paste0("Sensitivity to the penalty weight $\\lambda_n$: average ",
                                       "interval width for each target. Grid points are drawn at equal ",
                                       "ordinal spacing because the design grid is geometric; the dotted line ",
@@ -2061,12 +2096,12 @@ fig_boundary_joint <- function(B = read_boundary_grid()) {
       greyfn = grey_cov,
       ticks = c(0, 0.25, 0.50, 0.75, 0.95),
       key_label = "Joint coverage",
-      file = "fig_pbadi_joint.pdf",
+      file = "fig_boundary_joint.pdf",
       xlab = LAB_EPS, ylab = LAB_MUSTAR,
       nrow = 1, ncol = 3, dec = rep(2, 3),
       width = 7.8, height = 3.2)
     
-    write_figure_wrapper("fig_pbadi_joint.pdf",
+    write_figure_wrapper("fig_boundary_joint.pdf",
                          sprintf(paste0("Joint coverage of the nominal $95\\%%$ region for ",
                                         "$(\\mu,\\sigma)$ as the true mean approaches the clamping bound. ",
                                         "Rows are $\\mu^\\ast$, columns the privacy budget. The grey scale ",
@@ -2084,7 +2119,7 @@ fig_boundary_soft <- function(S = read_boundary_soft()) {
   tab_need_init()
   if (is.null(S)) return(invisible(NULL))
   fig_boundary_soft_plot(S)
-  write_figure_wrapper("fig_pbadi_soft.pdf",
+  write_figure_wrapper("fig_boundary_soft.pdf",
                        sprintf(paste0("Joint coverage at $\\mu^\\ast=3$, the cell in which the ",
                                       "clamp binds on half the sample, under hard (solid) and soft (dashed) ",
                                       "clamping. Because the smooth map sends the data into $(L,U)$ the ",
@@ -2127,7 +2162,7 @@ TABLE_WRITERS <- c(
 
 FIGURE_WRITERS <- c(
   "fig_exp2_comparison",      # Penalized Wald, Repro, PB-ADI, PB-naive
-  "fig_exp2_sigma_geometry",  # geometry of the accepted set
+  "fig_sigma_extra",  # geometry of the accepted set
   "fig_exp3_comparison",      # coverage and width in one figure
   "fig_lambda_sensitivity",
   "fig_delta_sensitivity",    # size and power in one figure
