@@ -156,7 +156,7 @@ relabel_method <- function(x) {
   x <- unquote(x)
   out <- x
   is_pw <- grepl("wald|effic", x, ignore.case = TRUE)
-  is_sg <- grepl("sigma", x, ignore.case = TRUE)
+  is_sg <- grepl("sigma|σ", x, ignore.case = TRUE)
   out[grepl("mahal", x, ignore.case = TRUE)] <- "Mahalanobis"
   out[is_pw & is_sg] <- "Penalized Wald ($\\sigma$)"
   out[is_pw & (is_sg == FALSE)] <- "Penalized Wald ($\\mu$)"
@@ -631,8 +631,10 @@ read_exp1 <- function() {
   
   meta <- parse_stem(f)
   reps <- if (!is.na(meta$nSIM)) meta$nSIM else
-    if ("N" %in% names(S)) S$N[1] else NA
-  n_obs <- if (!is.na(meta$n)) meta$n else NA
+    if ("nSIM" %in% names(S)) S$nSIM[1] else
+      if ("N" %in% names(S)) S$N[1] else NA
+  n_obs <- if (!is.na(meta$n)) meta$n else
+    if ("n" %in% names(S)) S$n[1] else NA
   
   list(S = S, method = relabel_method(S$method), n = n_obs, reps = reps,
        source = f)
@@ -2055,7 +2057,7 @@ fig_exp2_comparison <- function(G = read_exp2_grid()) {
                                       "at the $%.2f$ level. Rows are the true slope, columns the sample size. ",
                                       "The grey scale runs from $0$ to $1$ and breaks at $%.2f$, so cells at ",
                                       "or below the nominal level are light and cells above it dark: the ",
-                                      "bottom row of each panel is empirical size and the rest is power. ",
+                                      "top row of each panel is empirical size and the rest is power. ",
                                       "\\textsc{repro} is the procedure of \\citet{awan2025simulation}; ",
                                       "\\textsc{pb-adi} and \\textsc{pb-naive} are the debiased and naive ",
                                       "parametric bootstraps as reported by \\citet{wang2025optimal}."),
