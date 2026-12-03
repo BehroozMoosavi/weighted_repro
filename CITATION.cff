@@ -10,7 +10,7 @@ authors:
     affiliation: "University of Pittsburgh"
 repository-code: "https://github.com/BehroozMoosavi/weighted_repro"
 license: GPL-3.0
-version: "aos-submission-v1"
+version: "v1.0"
 preferred-citation:
   type: article
   title: "Finite-Sample Valid and Asymptotically Efficient Simulation-Based Inference"

@@ -5,7 +5,7 @@ Code and archived results for the paper
 > Behrooz Moosavi Ramezanzadeh and Jordan Awan,
 > *Finite-Sample Valid and Asymptotically Efficient Simulation-Based Inference*.
 
-The results reported in the paper correspond to release `aos-revision-v1` of this repository.
+The results reported in the paper correspond to release `v1.0` of this repository.
 
 ## Repository layout
 
@@ -47,7 +47,7 @@ in Section 3 of `tabulation/tabulate_all_aligned.R`.
 
 ## Reproducing the tables and figures
 
-    git clone --branch aos-revision-v1 https://github.com/BehroozMoosavi/weighted_repro.git
+    git clone --branch v1.0 https://github.com/BehroozMoosavi/weighted_repro.git
     cd weighted_repro
     Rscript tabulation/tabulate_all_aligned.R
 
